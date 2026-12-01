@@ -6,6 +6,7 @@ import { BarraContexto, SelectorLocal } from "@/components/BarraContexto";
 import ClasificadorSectores, { SectorChip } from "@/components/ClasificadorSectores";
 import EquivalenciasHelado from "./EquivalenciasHelado";
 import CuentaCorrientePanel from "./CuentaCorrientePanel";
+import BuscarRemitos from "./BuscarRemitos";
 import {
   AlertTriangle,
   ArrowRight,
@@ -466,7 +467,10 @@ export default function ComprasClient() {
 
   return (
     <div className="min-w-0 max-w-full space-y-5 overflow-x-clip">
-      <PageTitle subtitle="Compras, costos y consumo por sucursal.">
+      <PageTitle
+        subtitle="Compras, costos y consumo por sucursal."
+        actions={<BuscarRemitos onListo={() => setRevision((actual) => actual + 1)} />}
+      >
         Compras y consumo
       </PageTitle>
 
